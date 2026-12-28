@@ -89,6 +89,21 @@ void ToggleLEDS() {
     RGBLED_Config(switch_Up(), switch_Center(), switch_Down());
 }
 
+void print_switches() {
+    if (switch_Up()) {
+        lcd_show_string(24, 100, 32, "Button Up is Pressed    ");
+    } else if (switch_Down()) {
+        lcd_show_string(24, 100, 32, "Button Down  is Pressed  ");
+    } else if (switch_Left()) {
+        lcd_show_string(24, 100, 32, "Button Left  is Pressed  ");
+    } else if (switch_Right()) {
+        lcd_show_string(24, 100, 32, "Button Right is Pressed ");
+    } else if (switch_Center()) {
+        lcd_show_string(24, 100, 32, "Button Center is Pressed");
+    } else {
+        lcd_show_string(24, 100, 32, "                        ");
+    }
+}
 /* USER CODE END 0 */
 
 /**
@@ -139,6 +154,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+      print_switches();
       ToggleLEDS();
       HAL_Delay(50);
     /* USER CODE BEGIN 3 */
