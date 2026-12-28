@@ -30,8 +30,6 @@ Connect each button between its input and board ground. Internal pull-ups hold t
 
 The Hackster walkthrough describes grounded cathodes. With that wiring, the LEDs respond in reverse. The table assumes the active-low wiring above.
 
-The onboard LCD uses PF9 for the backlight, PD3 for reset, and FSMC bank 3 for data. It needs no breadboard connections.
-
 ## Build and flash
 
 The Hackster build used STM32CubeIDE 1.19.0 on Windows.
@@ -42,7 +40,23 @@ The Hackster build used STM32CubeIDE 1.19.0 on Windows.
 
 Build the checked-in sources directly. The LED and button configuration lives in the user sections of `MX_GPIO_Init()`. If you regenerate from [LAB_6.ioc](LAB_6.ioc), review those sections before flashing.
 
-## Verify on the board
+## Test the built-in LCD
+
+The onboard display needs no breadboard connections. The project includes the [LCD driver](Core/Src/drv_lcd.c), [header](Core/Inc/drv_lcd.h), and [fonts](Core/Inc/drv_lcd_font.h). The application runs without an RTOS.
+
+1. **Check the backlight.** PF9 (`LCD_BL`) is a GPIO output. To test it independently, pause just after `MX_GPIO_Init()` and set GPIOF output bit 9 high in the debugger. The panel should light up. This checks the backlight alone.
+2. **Check display communication.** Reset and run the firmware. After `MX_FSMC_Init()`, `drv_lcd_hw_init()` pulses PD3 (`LCD_RST`) low and then high. A green screen with black `START` text confirms that the display accepts commands and pixel data.
+
+If the panel lights but stays blank, compare [LAB_6.ioc](LAB_6.ioc) and [MX_FSMC_Init()](Core/Src/main.c) with these settings.
+
+| FSMC setting | Project value |
+| --- | --- |
+| Chip select | Bank 3, NE3 on PG10 |
+| Command/data select | A18 on PD13 |
+| Data bus and access mode | 8-bit, mode A |
+| Address setup / data setup / bus turnaround | 1 / 60 / 0 |
+
+## Verify the controls
 
 | Action | Expected result |
 | --- | --- |
@@ -53,4 +67,4 @@ Build the checked-in sources directly. The LED and button configuration lives in
 
 The LCD shows the first pressed button in this order — **Up → Down → Left → Right → Center**. The LEDs follow their inputs independently. The loop waits 50 ms after each update, so very short taps can be missed.
 
-If the backlight stays dark, check PF9 first. If the screen lights but stays blank, check PD3 and the FSMC setup in [main.c](Core/Src/main.c), then inspect [the LCD driver](Core/Src/drv_lcd.c).
+If a button appears stuck, inspect its GPIOG input bit in the debugger. It should read high when released and low when pressed.
