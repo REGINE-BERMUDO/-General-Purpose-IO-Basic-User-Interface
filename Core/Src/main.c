@@ -56,6 +56,39 @@ static void MX_FSMC_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+uint8_t switch_Up() {
+    return HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_0) == GPIO_PIN_RESET;
+}
+
+uint8_t switch_Down() {
+    return HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_1) == GPIO_PIN_RESET;
+}
+
+uint8_t switch_Center() {
+    return HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_6) == GPIO_PIN_RESET;
+}
+
+uint8_t switch_Left() {
+    return HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_2) == GPIO_PIN_RESET;
+}
+
+uint8_t switch_Right() {
+    return HAL_GPIO_ReadPin(GPIOG, GPIO_PIN_5) == GPIO_PIN_RESET;
+}
+
+void RGBLED_Config(uint8_t red, uint8_t green, uint8_t blue) {
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2,
+        red   ? GPIO_PIN_RESET : GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3,
+        green ? GPIO_PIN_RESET : GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0,
+        blue  ? GPIO_PIN_RESET : GPIO_PIN_SET);
+}
+
+void ToggleLEDS() {
+    RGBLED_Config(switch_Up(), switch_Center(), switch_Down());
+}
+
 /* USER CODE END 0 */
 
 /**
@@ -96,6 +129,9 @@ int main(void)
   lcd_show_string(24, 100, 32, "   START");
   HAL_Delay (1000);
 
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_2, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_3, GPIO_PIN_SET);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -103,6 +139,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
+      ToggleLEDS();
       HAL_Delay(50);
     /* USER CODE BEGIN 3 */
   }
@@ -153,6 +190,9 @@ static void MX_GPIO_Init(void)
   GPIO_InitTypeDef GPIO_InitStruct = {0};
 
   /* USER CODE BEGIN MX_GPIO_Init_1 */
+  HAL_GPIO_WritePin(GPIOA,
+      GPIO_PIN_0 | GPIO_PIN_2 | GPIO_PIN_3,
+      GPIO_PIN_SET);
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
@@ -181,6 +221,24 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_Init(LCD_RST_GPIO_Port, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
+
+  /* Configure LED pins PA0, PA2, PA3 as outputs — start HIGH (LEDs OFF) */
+  HAL_GPIO_WritePin(GPIOA,
+      GPIO_PIN_0 | GPIO_PIN_2 | GPIO_PIN_3,
+      GPIO_PIN_SET);
+
+  GPIO_InitStruct.Pin   = GPIO_PIN_0 | GPIO_PIN_2 | GPIO_PIN_3;
+  GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull  = GPIO_PULLUP;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /* Configure switch pins PG0, PG1, PG2, PG5, PG6 as inputs with pull-up */
+  GPIO_InitStruct.Pin  = GPIO_PIN_0 | GPIO_PIN_1 |
+                         GPIO_PIN_2 | GPIO_PIN_5 | GPIO_PIN_6;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOG, &GPIO_InitStruct);
 
   /* USER CODE END MX_GPIO_Init_2 */
 }
