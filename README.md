@@ -1,12 +1,16 @@
-# GPIO buttons and LCD feedback on RT-Spark
+# General Purpose I/O — Basic User Interface on RT-Spark
 
 Press one of five buttons to display its name on the RT-Spark (Spark-1) board’s built-in 240 × 240 LCD. Up, Center, and Down also control three external LEDs. The STM32F407ZGT6 reads the switches through GPIO and writes to the display over an 8-bit FSMC bus.
 
 [Project walkthrough and photos on Hackster](https://www.hackster.io/547491/general-purpose-i-o-basic-user-interface-built-in-lcd-ee103a)
 
+![RT-Spark LCD showing “Button Down is Pressed” beside the illuminated blue LED](docs/down-button.jpg)
+
+*Down button test from the Hackster build. The message wraps onto two lines and the blue LED lights.*
+
 ## Wiring
 
-Use five normally open pushbuttons, red, green, and blue LEDs, three 220 Ω resistors, a breadboard, and jumper wires. Disconnect power while wiring.
+Use red, green, and blue LEDs, three 220 Ω resistors, a breadboard, and jumper wires. The Hackster parts list includes one tactile switch. For a single-button test, connect it to PG1 and ground to reproduce the photo. To test all five inputs together, use five normally open buttons. Disconnect power before changing connections.
 
 | Button | Input | LED | Output |
 | --- | --- | --- | --- |
@@ -29,6 +33,8 @@ The Hackster walkthrough describes grounded cathodes. With that wiring, the LEDs
 The onboard LCD uses PF9 for the backlight, PD3 for reset, and FSMC bank 3 for data. It needs no breadboard connections.
 
 ## Build and flash
+
+The Hackster build used STM32CubeIDE 1.19.0 on Windows.
 
 1. In STM32CubeIDE, choose **File → Import → General → Existing Projects into Workspace**. Select the folder containing `.project` and import **LAB_6**.
 2. Connect the board to power and an STM32-compatible debug probe. Select **Project → Build Project**.
