@@ -4,7 +4,8 @@ Press one of five buttons to display its name on the RT-Spark (Spark-1) board’
 
 [Project walkthrough and photos on Hackster](https://www.hackster.io/547491/general-purpose-i-o-basic-user-interface-built-in-lcd-ee103a)
 
-![RT-Spark LCD showing “Button Down is Pressed” beside the illuminated blue LED](docs/down-button.jpg)
+<img width="557" height="408" alt="image" src="https://github.com/user-attachments/assets/d2055dc0-2cbd-4b8e-ab38-409a4c39fe1f" />
+
 
 *Down button test from the Hackster build. The message wraps onto two lines and the blue LED lights.*
 
