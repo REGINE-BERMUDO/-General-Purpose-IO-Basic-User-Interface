@@ -1,2 +1,7 @@
 /Debug/
 /Release/
+/build/
+/.metadata/
+/.settings/language.settings.xml.bak
+*.su
+*.cyclo
