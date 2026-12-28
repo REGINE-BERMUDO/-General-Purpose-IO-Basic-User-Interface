@@ -21,6 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "drv_lcd.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -89,6 +90,12 @@ int main(void)
   MX_FSMC_Init();
 
   /* USER CODE BEGIN 2 */
+  drv_lcd_hw_init();
+  lcd_clear(GREEN);
+  lcd_set_color(GREEN, BLACK);
+  lcd_show_string(24, 100, 32, "   START");
+  HAL_Delay (1000);
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
