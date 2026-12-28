@@ -16,7 +16,8 @@ try {
     $cpu = @('-mcpu=cortex-m4', '-mthumb', '-mfpu=fpv4-sp-d16', '-mfloat-abi=hard')
     $flags = $cpu + @(
         '-DSTM32F407xx', '-DUSE_HAL_DRIVER', '-DDEBUG', '-std=gnu11',
-        '-O0', '-g3', '-Wall', '-ffunction-sections', '-fdata-sections',
+        '-O0', '-g3', '-Wall', '-Werror=implicit-function-declaration',
+        '-ffunction-sections', '-fdata-sections',
         '--specs=nano.specs', '-ICore/Inc', '-IDrivers/STM32F4xx_HAL_Driver/Inc',
         '-IDrivers/STM32F4xx_HAL_Driver/Inc/Legacy', '-IDrivers/CMSIS/Include',
         '-IDrivers/CMSIS/Device/ST/STM32F4xx/Include'

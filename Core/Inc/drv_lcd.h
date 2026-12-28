@@ -75,6 +75,8 @@ typedef struct
 
 /* 2. 核心修改：将所有 rt_err_t 替换为 int，将所有 rt_uintXX 替换为 uintXX */
 
+/* Initialize the RGB565 display after the GPIO and FSMC clocks are enabled. */
+int drv_lcd_hw_init(void);
 int drv_lcd_init(void); // 删除了 RT-Thread 的 device 结构体参数
 void lcd_clear(uint16_t color);
 void lcd_address_set(uint16_t x1, uint16_t y1, uint16_t x2, uint16_t y2);

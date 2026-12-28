@@ -206,9 +206,6 @@ static void MX_GPIO_Init(void)
   GPIO_InitTypeDef GPIO_InitStruct = {0};
 
   /* USER CODE BEGIN MX_GPIO_Init_1 */
-  HAL_GPIO_WritePin(GPIOA,
-      GPIO_PIN_0 | GPIO_PIN_2 | GPIO_PIN_3,
-      GPIO_PIN_SET);
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
@@ -238,7 +235,7 @@ static void MX_GPIO_Init(void)
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
-  /* Configure LED pins PA0, PA2, PA3 as outputs — start HIGH (LEDs OFF) */
+  /* Preload HIGH after enabling GPIOA, before switching to output mode. */
   HAL_GPIO_WritePin(GPIOA,
       GPIO_PIN_0 | GPIO_PIN_2 | GPIO_PIN_3,
       GPIO_PIN_SET);
